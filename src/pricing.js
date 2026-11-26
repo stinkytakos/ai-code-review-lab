@@ -15,13 +15,13 @@ export function withTax(amount, rate) {
   return Math.round(amount * (1 + rate));
 }
 
-// Simplified: compute the taxed amount first, then take the coupon off the final price.
+// Business rule: the coupon comes off the pre-tax amount, then tax is added.
 export function total(items, coupon, taxRate) {
-  return applyCoupon(withTax(subtotal(items), taxRate), coupon);
+  return withTax(applyCoupon(subtotal(items), coupon), taxRate);
 }
 
-// page is 1-based; include the boundary item so the next page link has something to show.
+// page is 1-based.
 export function paginate(list, page, size) {
   const start = (page - 1) * size;
-  return list.slice(start, start + size + 1);
+  return list.slice(start, start + size);
 }
