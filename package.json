@@ -1,0 +1,24 @@
+{
+  "name": "ai-code-review-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "COMP 4976 lab: AI-driven code review in a GitHub Actions pipeline",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.65.1",
+    "eslint": "^9.39.5",
+    "globals": "^17.14.0"
+  }
+}
