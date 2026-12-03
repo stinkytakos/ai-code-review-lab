@@ -30,7 +30,7 @@ You need:
 
 > **Keep your API key private.** You will paste it into one place only: your repository's **Secrets** page. Never put it in a file, a commit, or a pull request comment.
 
-**Model name for this lab:** `gemini-flash-latest` *(your instructor will confirm this on the day; free-tier models change).*
+**Model name for this lab:** `gemini-flash-lite-latest` *(your instructor will confirm this on the day; free-tier models change).* Flash-Lite has a much higher free daily limit than the full Flash model, which allows only about 20 requests a day.
 
 ---
 
@@ -103,7 +103,7 @@ Open `lab/who-caught-what.md` in another tab (or copy the table below). Then loo
 | Where to look | What it is |
 |---|---|
 | **Checks** at the bottom of the pull request, and the **Actions** tab for logs | The deterministic gates: tests, UI smoke test, dependency review, workflow and secret scanning |
-| **Security → Code scanning**, or annotations in **Files changed** | CodeQL alerts, often with a **Copilot Autofix** suggestion |
+| **Security → Code scanning**, or annotations in **Files changed** | CodeQL alerts, sometimes with a **Copilot Autofix** suggestion |
 | Comments from **github-actions** | The Gemini Action's review, plus one "Conversation Context" summary comment it keeps updated |
 | Comments from **coderabbitai** | CodeRabbit's summary and line comments |
 
@@ -121,6 +121,8 @@ Fill in one row per problem you find. Read the changed code yourself too: `src/p
 
 > CodeQL's first scan takes a few minutes. Carry on with the AI comments while it runs.
 
+> **CodeQL says "No new alerts"?** That is a real result, not a mistake on your part. Rule-based scanners only recognise code patterns they have rules for. Record it in your table and check whether an AI reviewer caught something CodeQL missed.
+
 ---
 
 ## Step 6: Tune the reviewers (5 min)
@@ -132,8 +134,9 @@ AI reviewers are noisy until you tell them what matters. Cloudflare's reviewers 
 3. **Add one rule of your own** where it says `YOUR RULE`. For example, a rule for `src/public/**` about user-visible text, or a rule for `test/**`.
 4. Commit to `lab-feature`. Then comment on the pull request:
    ```
-   @coderabbitai review
+   @coderabbitai full review
    ```
+   Use `full review`, not `review`. Plain `review` only looks at new commits, and your config commit contains no code, so CodeRabbit would reply "Already reviewed".
 5. In `.github/workflows/ai-review.yml` on `main` you can also widen Gemini's `exclude` list to cut noise. Gemini re-reviews on every new commit to the pull request.
 
 **You should see:** a new CodeRabbit review with fewer style comments. Note in your table what changed.
@@ -168,7 +171,8 @@ AI reviewers are noisy until you tell them what matters. Cloudflare's reviewers 
 | No workflows run at all | Actions are off in forks by default. Step 1, item 3. |
 | `lab-feature` branch is missing | You forked with "main branch only". Delete the fork and fork again, or download the changed files from the original repo's `lab-feature` branch and upload them to a new branch. |
 | Gemini job fails at once with `GEMINI_API_KEY environment variable is required` | The secret is missing or not named exactly `GEMINI_API_KEY`. |
-| Gemini job is **green but posts no comments** | The action logs API errors and still passes. Open the job log and look for a line starting with `✗ Error calling Gemini AI`. A `400`/`403` means a bad key (re-create the secret, no spaces); `404` means the model name is wrong or retired; `429` means a free-tier limit (wait a minute, then re-run the job). |
+| Gemini job is **green but posts no comments** | The action logs API errors and still passes. Open the job log and look for a line starting with `✗ Error calling Gemini AI`. A `400`/`403` means a bad key (re-create the secret, no spaces); `404` means the model name is wrong or retired; `429` means a free-tier limit: if the message says *per day*, the key is used up until the time it gives, so ask a neighbour to pair with you. Otherwise wait a minute and re-run the job. |
+| Log shows `503` and *"experiencing high demand"* | Google's servers are busy. Wait a few minutes, then re-run the job once. Each failed run retries several times and uses up part of your daily free limit, so don't keep re-running. |
 | Gemini posts nothing and the log shows no error | The pull request is a draft, or `permissions` is missing `pull-requests: write`. |
 | No CodeRabbit comment after 5 minutes | Check CodeRabbit is installed on *this* fork and that the pull request targets your fork's `main`. Then comment `@coderabbitai review`. |
 | CodeRabbit is down | Continue with the Gemini review only and skip the instruction part of step 6. |
@@ -179,7 +183,7 @@ AI reviewers are noisy until you tell them what matters. Cloudflare's reviewers 
 ## Stretch goals
 
 - **Require a human.** Settings → Rules → Rulesets → New branch ruleset for `main`: require the PR checks to pass and one approval. Swap pull request links with a neighbour and review theirs.
-- **Teach the reviewer a business rule.** One problem in this pull request is a business-rule error that no tool flags, because nothing in the repository describes the rule. Add the rule to `AGENTS.md`, ask CodeRabbit to review again, and see whether it catches it now.
+- **Teach the reviewer a business rule.** One problem in this pull request is a business-rule error that no tool flags, because nothing in the repository describes the rule. Add the rule to `AGENTS.md`, comment `@coderabbitai full review`, and see whether it catches it now.
 - **Break the pin.** Change the action in `ai-review.yml` from the commit SHA to `@latest` in a pull request and see what the workflow security check reports.
 - **Your language.** Add `language: <your first language>` under `with:` in `ai-review.yml` and read the Gemini review in it.
 

@@ -1,5 +1,5 @@
 # Lab step 6: copy this file to the repo root as .coderabbit.yaml, add one rule of your own, commit, then comment
-# "@coderabbitai review" on your pull request and compare the new review with the first one.
+# "@coderabbitai full review" on your pull request and compare the new review with the first one.
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 language: en-CA
 reviews:
