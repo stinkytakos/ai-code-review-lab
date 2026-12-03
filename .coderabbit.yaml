@@ -1,0 +1,23 @@
+# Lab step 6: copy this file to the repo root as .coderabbit.yaml, add one rule of your own, commit, then comment
+# "@coderabbitai full review" on your pull request and compare the new review with the first one.
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-CA
+reviews:
+  profile: chill
+  path_filters:
+    - "!package-lock.json"
+    - "!lab/**"
+  path_instructions:
+    - path: "src/**/*.js"
+      instructions: |
+        Only flag problems that are exploitable or produce wrong results:
+        injection, hardcoded secrets, missing input validation at the API boundary, and logic errors.
+        Do not comment on style, naming, formatting, or suggest "consider using library X".
+    - path: "test/**"
+      instructions: |
+        Check that tests cover edge cases for the code they test. Ignore style.
+    - path: "src/**/*.js"
+      instructions: |
+        Treat any string constant that looks like a token, key or password
+        (long random-looking strings, prefixes like sk_, ghp_, rvw_) as a hardcoded secret,
+        even if the format is unknown. Flag it as critical and suggest reading it from an environment variable.
