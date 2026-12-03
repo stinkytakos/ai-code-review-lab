@@ -102,7 +102,7 @@ Open `lab/who-caught-what.md` in another tab (or copy the table below). Then loo
 |---|---|
 | **Checks** at the bottom of the pull request, and the **Actions** tab for logs | The deterministic gates: tests, UI smoke test, dependency review, workflow and secret scanning |
 | **Security → Code scanning**, or annotations in **Files changed** | CodeQL alerts, often with a **Copilot Autofix** suggestion |
-| Comments from **github-actions** | The Gemini Action's review |
+| Comments from **github-actions** | The Gemini Action's review, plus one "Conversation Context" summary comment it keeps updated |
 | Comments from **coderabbitai** | CodeRabbit's summary and line comments |
 
 Fill in one row per problem you find. Read the changed code yourself too: `src/pricing.js`, `src/server.js` and `src/public/index.html`.
@@ -165,10 +165,9 @@ AI reviewers are noisy until you tell them what matters. Cloudflare's reviewers 
 |---|---|
 | No workflows run at all | Actions are off in forks by default. Step 1, item 3. |
 | `lab-feature` branch is missing | You forked with "main branch only". Delete the fork and fork again, or download the changed files from the original repo's `lab-feature` branch and upload them to a new branch. |
-| Gemini job fails with an authentication error | The secret name must be exactly `GEMINI_API_KEY`, with no spaces in the value. |
-| Gemini job fails with `429` or a quota message | Free-tier limit. Wait a minute and re-run the job, or ask your instructor for the Flash-Lite model name. |
-| Gemini job says the model is not found | The model was retired. Use the name your instructor gives you. |
-| Gemini runs but posts no comments | `permissions` is missing `pull-requests: write`, or the pull request is a draft. |
+| Gemini job fails at once with `GEMINI_API_KEY environment variable is required` | The secret is missing or not named exactly `GEMINI_API_KEY`. |
+| Gemini job is **green but posts no comments** | The action logs API errors and still passes. Open the job log and look for a line starting with `✗ Error calling Gemini AI`. A `400`/`403` means a bad key (re-create the secret, no spaces); `404` means the model name is wrong or retired; `429` means a free-tier limit (wait a minute, then re-run the job). |
+| Gemini posts nothing and the log shows no error | The pull request is a draft, or `permissions` is missing `pull-requests: write`. |
 | No CodeRabbit comment after 5 minutes | Check CodeRabbit is installed on *this* fork and that the pull request targets your fork's `main`. Then comment `@coderabbitai review`. |
 | CodeRabbit is down | Continue with the Gemini review only and skip the instruction part of step 6. |
 | Pull request opened against the original repository | Close it and open a new one with your fork as the base. |
