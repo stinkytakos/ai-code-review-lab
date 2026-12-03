@@ -30,7 +30,7 @@ You need:
 
 > **Keep your API key private.** You will paste it into one place only: your repository's **Secrets** page. Never put it in a file, a commit, or a pull request comment.
 
-**Model name for this lab:** `gemini-flash-lite-latest` *(your instructor will confirm this on the day; free-tier models change).* Flash-Lite has a much higher free daily limit than the full Flash model, which allows only about 20 requests a day.
+**Model name for this lab:** `gemini-3.5-flash-lite` *(your instructor will confirm this on the day; free-tier models change).* Use this exact name, not an alias like `gemini-flash-latest`: aliases can move to a model with a much lower free limit (Gemini 3.8 Flash allows only about 20 requests a day).
 
 ---
 
