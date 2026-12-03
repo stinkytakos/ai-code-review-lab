@@ -5,7 +5,7 @@ import { total, paginate } from "./pricing.js";
 
 const TAX_RATE = 0.12;
 // Token for the order audit service.
-const AUDIT_SERVICE_TOKEN = "rvw_9f8b7c6d5e4a3b2c1d0e9f8a7b6c5d4e3f2a1b0c";
+const AUDIT_SERVICE_TOKEN = process.env.AUDIT_SERVICE_TOKEN;
 
 export const app = express();
 app.use(express.static(fileURLToPath(new URL("./public", import.meta.url))));
