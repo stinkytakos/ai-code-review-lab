@@ -16,7 +16,7 @@ jobs:
       # Pinned to an exact commit instead of @latest: a third-party action runs with your token and your API key.
       - uses: petarzarkov/gemini-code-review-action@e8e786b3b05e3bb3139072f05ae6c1ad9cba3027 # main, 2025-12-06
         with:
-          model: gemini-flash-latest # verify the current free-tier model during the dry run
+          model: gemini-flash-lite-latest # Flash-Lite: higher free daily limit than Flash (20/day)
           exclude: "*.md,package-lock.json,lab/*"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
