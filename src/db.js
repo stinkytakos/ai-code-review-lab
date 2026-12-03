@@ -1,7 +1,7 @@
-import { DatabaseSync } from "node:sqlite";
+import Database from "better-sqlite3";
 
 // In-memory database with seed data; resets every time the server starts.
-export const db = new DatabaseSync(":memory:");
+export const db = new Database(":memory:");
 
 db.exec(`
   CREATE TABLE orders (
