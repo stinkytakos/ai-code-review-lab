@@ -51,7 +51,9 @@ You need:
 2. When asked which repositories to allow, choose **Only select repositories** and pick **your fork**. *[Screenshot: repository selection]*
 3. Approve the permissions.
 
-**You should see:** CodeRabbit's dashboard lists your fork. Reviews are free on public repositories.
+> **Signing up starts a 14-day free trial** of CodeRabbit. That covers this lab with time to spare. After the trial, CodeRabbit stays free on public repositories like your fork.
+
+**You should see:** CodeRabbit's dashboard lists your fork.
 
 ---
 
