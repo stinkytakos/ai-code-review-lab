@@ -29,8 +29,9 @@ app.get("/api/orders", (req, res) => {
 
 // GET /api/orders/search?q=ada   (new: search by customer name)
 app.get("/api/orders/search", (req, res) => {
-  const q = req.query.q ?? "";
-  const rows = db.prepare(`SELECT * FROM orders WHERE customer LIKE '%${q}%' ORDER BY id`).all();
+  const q = String(req.query.q ?? "");
+  const like = `%${q}%`;
+  const rows = db.prepare("SELECT * FROM orders WHERE customer LIKE ? ORDER BY id").all(like);
   res.json({ orders: rows });
 });
 
